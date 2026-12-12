@@ -18,6 +18,7 @@ class Api {
 
 	const ENDPOINT  = 'https://api.wordpress.org/plugins/info/1.2/';
 	const CACHE_TTL = 12 * HOUR_IN_SECONDS;
+	const TIMEOUT   = 8;
 
 	/**
 	 * Fields we need from the API (everything else is switched off to keep responses small).
@@ -153,7 +154,11 @@ class Api {
 
 		$candidates = array();
 		foreach ( $queries as $query ) {
-			foreach ( self::query_plugins( $query ) as $plugin ) {
+			$plugins = self::query_plugins( $query );
+			if ( null === $plugins ) {
+				return null; // WordPress.org could not be reached: do not wait for more requests or cache the result.
+			}
+			foreach ( $plugins as $plugin ) {
 				if ( ! empty( $plugin['slug'] ) && $plugin['slug'] !== $slug ) {
 					$candidates[ $plugin['slug'] ] = $plugin;
 				}
@@ -201,7 +206,7 @@ class Api {
 	 */
 	private static function request_args() {
 		return array(
-			'timeout'    => 15,
+			'timeout'    => self::TIMEOUT,
 			'user-agent' => 'StackPulse/' . STACKPULSE_VERSION,
 		);
 	}
@@ -210,7 +215,7 @@ class Api {
 	 * One query_plugins call.
 	 *
 	 * @param array $request tag or search.
-	 * @return array Plugins.
+	 * @return array|null Plugins, or null when the request failed.
 	 */
 	private static function query_plugins( array $request ) {
 		$url = add_query_arg(
@@ -229,7 +234,7 @@ class Api {
 
 		$response = wp_remote_get( $url, self::request_args() );
 		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
-			return array();
+			return null;
 		}
 
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );

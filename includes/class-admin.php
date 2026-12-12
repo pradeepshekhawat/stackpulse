@@ -28,6 +28,7 @@ class Admin {
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 
 		// Actions.
+		add_action( 'admin_post_stackpulse_connect', array( __CLASS__, 'handle_connect' ) );
 		add_action( 'admin_post_stackpulse_scan', array( __CLASS__, 'handle_scan' ) );
 		add_action( 'admin_post_stackpulse_export', array( __CLASS__, 'handle_export' ) );
 		add_action( 'admin_post_stackpulse_snooze', array( __CLASS__, 'handle_snooze' ) );
@@ -243,6 +244,26 @@ class Admin {
 	 * ------------------------------------------------------------------ */
 
 	/**
+	 * The admin's answer to "may StackPulse contact WordPress.org?". Allowing runs the first check.
+	 */
+	public static function handle_connect() {
+		if ( ! self::allowed() ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'stackpulse' ) );
+		}
+		check_admin_referer( 'stackpulse_connect' );
+
+		$allow = isset( $_POST['allow'] ) && '1' === sanitize_key( wp_unslash( $_POST['allow'] ) );
+		Settings::connect( $allow );
+		if ( ! $allow ) {
+			self::redirect_back( 'stackpulse_declined' );
+		}
+
+		$flag = is_wp_error( Scanner::run() ) ? 'stackpulse_failed' : 'stackpulse_scanned';
+		wp_safe_redirect( add_query_arg( $flag, '1', self::report_url() ) );
+		exit;
+	}
+
+	/**
 	 * "Scan now".
 	 */
 	public static function handle_scan() {
@@ -251,9 +272,7 @@ class Admin {
 		}
 		check_admin_referer( 'stackpulse_scan' );
 
-		Scanner::run( true );
-
-		self::redirect_back( 'stackpulse_scanned' );
+		self::redirect_back( is_wp_error( Scanner::run( true ) ) ? 'stackpulse_failed' : 'stackpulse_scanned' );
 	}
 
 	/**
@@ -348,7 +367,7 @@ class Admin {
 	 */
 	private static function redirect_back( $flag ) {
 		$back = wp_get_referer();
-		$back = $back ? remove_query_arg( array( 'stackpulse_scanned', 'stackpulse_snoozed' ), $back ) : self::report_url();
+		$back = $back ? remove_query_arg( array( 'stackpulse_scanned', 'stackpulse_failed', 'stackpulse_snoozed', 'stackpulse_declined' ), $back ) : self::report_url();
 		wp_safe_redirect( add_query_arg( $flag, '1', $back ) );
 		exit;
 	}
@@ -356,6 +375,29 @@ class Admin {
 	/* ---------------------------------------------------------------------
 	 * Shared pieces
 	 * ------------------------------------------------------------------ */
+
+	/**
+	 * Ask before contacting WordPress.org: what is sent, and buttons to allow or decline.
+	 */
+	private static function connect_prompt() {
+		?>
+		<div class="sp-connect sp-no-print">
+			<p class="sp-connect__title"><?php esc_html_e( 'Allow StackPulse to check your plugins with WordPress.org?', 'stackpulse' ); ?></p>
+			<p>
+				<?php esc_html_e( 'StackPulse sends the slugs (folder names) of your installed plugins to api.wordpress.org, now and on a schedule (daily unless you change it). For closed or abandoned plugins it also sends the name and tags, to find alternatives. Your site URL and personal data are not sent.', 'stackpulse' ); ?>
+				<a href="https://wordpress.org/about/privacy/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'WordPress.org privacy policy', 'stackpulse' ); ?></a>
+			</p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="stackpulse_connect" />
+				<?php wp_nonce_field( 'stackpulse_connect' ); ?>
+				<button type="submit" name="allow" value="1" class="button button-primary"><?php esc_html_e( 'Allow and check now', 'stackpulse' ); ?></button>
+				<?php if ( '' === Settings::get( 'connect' ) ) : ?>
+					<button type="submit" name="allow" value="0" class="button"><?php esc_html_e( 'No thanks', 'stackpulse' ); ?></button>
+				<?php endif; ?>
+			</form>
+		</div>
+		<?php
+	}
 
 	/**
 	 * Print a circular score gauge.
@@ -634,6 +676,9 @@ class Admin {
 		if ( ! self::allowed() ) {
 			return;
 		}
+		if ( '' === Settings::get( 'connect' ) ) {
+			self::connect_prompt();
+		}
 		$s = Scanner::summary();
 		if ( ! $s['checked_at'] ) {
 			return;
@@ -809,7 +854,12 @@ class Admin {
 	public static function render_widget() {
 		$s = Scanner::summary();
 		if ( ! $s['checked_at'] ) {
-			echo '<p>' . esc_html__( 'The first check runs in the background shortly after activation.', 'stackpulse' ) . '</p>';
+			printf(
+				'<p>%1$s</p><p><a href="%2$s">%3$s</a></p>',
+				esc_html__( 'Your plugins have not been checked yet.', 'stackpulse' ),
+				esc_url( self::report_url() ),
+				esc_html__( 'Open StackPulse', 'stackpulse' )
+			);
 			return;
 		}
 		?>
@@ -898,6 +948,8 @@ class Admin {
 			if ( isset( $_GET['stackpulse_scanned'] ) ) :
 				?>
 				<div class="notice notice-success inline sp-no-print"><p><?php esc_html_e( 'Scan finished. The report is up to date.', 'stackpulse' ); ?></p></div>
+			<?php elseif ( isset( $_GET['stackpulse_failed'] ) ) : ?>
+				<div class="notice notice-error inline sp-no-print"><p><?php esc_html_e( 'WordPress.org could not be reached, so the report was not updated. Please try again later.', 'stackpulse' ); ?></p></div>
 			<?php elseif ( isset( $_GET['stackpulse_snoozed'] ) ) : ?>
 				<div class="notice notice-success inline sp-no-print"><p><?php esc_html_e( 'Snooze updated.', 'stackpulse' ); ?></p></div>
 				<?php
@@ -926,6 +978,7 @@ class Admin {
 		$inactive = Scanner::inactive_items();
 		$branch   = Scorer::branch( get_bloginfo( 'version' ) );
 		$can_del  = current_user_can( 'delete_plugins' );
+		$connect  = Settings::connected();
 
 		uasort(
 			$items,
@@ -961,11 +1014,13 @@ class Admin {
 					</p>
 				</div>
 				<div class="sp-report__actions sp-no-print">
-					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-						<input type="hidden" name="action" value="stackpulse_scan" />
-						<?php wp_nonce_field( 'stackpulse_scan' ); ?>
-						<button type="submit" class="button button-primary"><?php esc_html_e( 'Scan now', 'stackpulse' ); ?></button>
-					</form>
+					<?php if ( $connect ) : ?>
+						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+							<input type="hidden" name="action" value="stackpulse_scan" />
+							<?php wp_nonce_field( 'stackpulse_scan' ); ?>
+							<button type="submit" class="button button-primary"><?php esc_html_e( 'Scan now', 'stackpulse' ); ?></button>
+						</form>
+					<?php endif; ?>
 					<?php if ( $s['checked_at'] ) : ?>
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 							<input type="hidden" name="action" value="stackpulse_export" />
@@ -977,10 +1032,18 @@ class Admin {
 				</div>
 			</header>
 
+			<?php
+			if ( ! $connect ) {
+				self::connect_prompt();
+			}
+			?>
+
 			<?php if ( ! $s['checked_at'] ) : ?>
-				<div class="sp-card sp-empty">
-					<p><?php esc_html_e( 'No report yet. Click "Scan now" to check your plugins.', 'stackpulse' ); ?></p>
-				</div>
+				<?php if ( $connect ) : ?>
+					<div class="sp-card sp-empty">
+						<p><?php esc_html_e( 'No report yet. Click "Scan now" to check your plugins.', 'stackpulse' ); ?></p>
+					</div>
+				<?php endif; ?>
 				<?php
 				echo '</article>';
 				return;
@@ -1276,6 +1339,16 @@ class Admin {
 			<?php settings_fields( 'stackpulse' ); ?>
 			<table class="form-table" role="presentation">
 				<tr>
+					<th scope="row"><?php esc_html_e( 'WordPress.org checks', 'stackpulse' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION ); ?>[connect]" value="1" <?php checked( Settings::connected() ); ?> />
+							<?php esc_html_e( 'Allow StackPulse to check my plugins with WordPress.org', 'stackpulse' ); ?>
+						</label>
+						<p class="description"><?php esc_html_e( 'Sends the slugs of installed plugins to api.wordpress.org, plus the name and tags of closed or abandoned ones to find alternatives. Your site URL and settings are not sent. When this is off, nothing is sent and scheduled checks stop.', 'stackpulse' ); ?></p>
+					</td>
+				</tr>
+				<tr>
 					<th scope="row"><label for="stackpulse-frequency"><?php esc_html_e( 'Check frequency', 'stackpulse' ); ?></label></th>
 					<td>
 						<select id="stackpulse-frequency" name="<?php echo esc_attr( Settings::OPTION ); ?>[frequency]">
@@ -1330,9 +1403,6 @@ class Admin {
 					</td>
 				</tr>
 			</table>
-			<p class="description">
-				<?php esc_html_e( 'StackPulse sends the slugs of installed plugins to api.wordpress.org, plus the name and tags of closed or abandoned ones to find alternatives. Your site URL and settings are not sent.', 'stackpulse' ); ?>
-			</p>
 			<?php submit_button(); ?>
 		</form>
 		<?php

@@ -5,7 +5,7 @@ A WordPress plugin that scores the health of every installed plugin, warns you w
 ## Features
 
 - **Plugins screen:** a 0-100 health score and a clear label (Healthy, Aging, Abandoned, Closed, Unknown) for every plugin, plus warning rows with a suggested replacement.
-- **Add Plugins screen:** a score on every search result, with a breakdown of what cost it points.
+- **Add Plugins screen:** a score on every search result, with a breakdown of how many points each check took off.
 - **Site Health report:** overall score and grade, 30-day trend, inactive plugin clean-up, CSV export and a print layout.
 - **Alerts:** email when a plugin is closed or becomes abandoned, and an optional weekly summary.
 - **Multisite** support and a **WP-CLI** command: `wp stackpulse check`.
@@ -24,7 +24,7 @@ The plugins shown are made-up examples.
 
 ### Scores before you install
 
-![Add Plugins search results with health scores, one opened to show what cost it points](.github/images/screenshot-4.png)
+![Add Plugins search results with health scores, one opened to show how many points each check took off](.github/images/screenshot-4.png)
 
 ### Full report in Site Health
 
@@ -32,7 +32,7 @@ The plugins shown are made-up examples.
 
 ### Settings
 
-![StackPulse settings for check frequency, emails and ignored plugins](.github/images/screenshot-5.png)
+![StackPulse settings for WordPress.org checks, check frequency, emails and ignored plugins](.github/images/screenshot-5.png)
 
 ## Requirements
 
@@ -43,11 +43,11 @@ The plugins shown are made-up examples.
 
 1. Copy this repository's files into `wp-content/plugins/stackpulse`.
 2. Activate **StackPulse** on the Plugins screen.
-3. Open **Tools > Site Health > StackPulse** for the report and settings.
+3. Open **Tools > Site Health > StackPulse** and click **Allow and check now** to run the first check.
 
 ## Privacy
 
-StackPulse reads plugin data from the public WordPress.org Plugins API. It sends plugin slugs, plus the name and tags of closed or abandoned plugins to find alternatives. It does not send your site URL or settings. See [readme.txt](readme.txt) for details.
+StackPulse reads plugin data from the public WordPress.org Plugins API. Nothing is sent until an administrator clicks **Allow and check now**, and it can be turned off again in Settings. It sends plugin slugs, plus the name and tags of closed or abandoned plugins to find alternatives. It does not send your site URL or settings. See [readme.txt](readme.txt) for details.
 
 ## License
 

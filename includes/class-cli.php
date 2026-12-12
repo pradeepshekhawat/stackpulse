@@ -17,7 +17,13 @@ class CLI {
 	/**
 	 * Scan installed plugins and print their health.
 	 *
+	 * Sends the slugs of installed plugins to api.wordpress.org, so checks must be allowed first,
+	 * either in the StackPulse report or with --allow.
+	 *
 	 * ## OPTIONS
+	 *
+	 * [--allow]
+	 * : Allow WordPress.org checks on this site, including the scheduled ones.
 	 *
 	 * [--fresh]
 	 * : Skip the cache and ask WordPress.org again.
@@ -30,6 +36,7 @@ class CLI {
 	 *
 	 * ## EXAMPLES
 	 *
+	 *     wp stackpulse check --allow
 	 *     wp stackpulse check
 	 *     wp stackpulse check --fresh --format=json
 	 *
@@ -37,7 +44,17 @@ class CLI {
 	 * @param array $assoc_args Flags.
 	 */
 	public function check( $args, $assoc_args ) {
+		if ( ! empty( $assoc_args['allow'] ) ) {
+			Settings::connect( true );
+		}
+		if ( ! Settings::connected() ) {
+			\WP_CLI::error( __( 'WordPress.org checks are turned off. Add --allow to let StackPulse send the slugs of installed plugins, and the names and tags of closed or abandoned ones, to api.wordpress.org.', 'stackpulse' ) );
+		}
+
 		$results = Scanner::run( ! empty( $assoc_args['fresh'] ) );
+		if ( is_wp_error( $results ) ) {
+			\WP_CLI::error( $results );
+		}
 		$labels  = Scorer::labels();
 		$rows    = array();
 

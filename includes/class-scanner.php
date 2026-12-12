@@ -21,6 +21,7 @@ class Scanner {
 	const DIGEST_HOOK    = 'stackpulse_weekly_digest';
 	const HISTORY_DAYS   = 90;
 	const SNOOZE_DAYS    = 30;
+	const MAX_FAILURES   = 2;
 
 	/**
 	 * Hooks.
@@ -29,32 +30,20 @@ class Scanner {
 		add_action( self::CRON_HOOK, array( __CLASS__, 'run' ) );
 		add_action( self::DIGEST_HOOK, array( 'StackPulse\\Notifier', 'weekly_digest' ) );
 		add_action( 'admin_init', array( __CLASS__, 'ensure_schedule' ) );
+		add_action( 'add_option_' . Settings::OPTION, array( __CLASS__, 'reschedule' ), 10, 0 );
+		add_action( 'update_option_' . Settings::OPTION, array( __CLASS__, 'reschedule' ), 10, 0 );
 	}
 
 	/**
-	 * Re-create missing cron events (e.g. after an update from a version without them, or a cron reset).
+	 * Re-create missing cron events (e.g. after reactivation or a cron reset), once checks are allowed.
 	 */
 	public static function ensure_schedule() {
-		if ( ! is_main_site() ) {
+		if ( ! is_main_site() || ! Settings::connected() ) {
 			return;
 		}
-		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
-			self::reschedule( Settings::get( 'frequency' ) );
+		if ( ! wp_next_scheduled( self::CRON_HOOK ) || ! wp_next_scheduled( self::DIGEST_HOOK ) ) {
+			self::reschedule();
 		}
-		if ( ! wp_next_scheduled( self::DIGEST_HOOK ) ) {
-			wp_schedule_event( time() + WEEK_IN_SECONDS, 'weekly', self::DIGEST_HOOK );
-		}
-	}
-
-	/**
-	 * Activation: schedule the scan and digest, and run the first scan shortly after.
-	 */
-	public static function activate() {
-		self::reschedule( Settings::get( 'frequency' ) );
-		if ( ! wp_next_scheduled( self::DIGEST_HOOK ) ) {
-			wp_schedule_event( time() + WEEK_IN_SECONDS, 'weekly', self::DIGEST_HOOK );
-		}
-		wp_schedule_single_event( time() + 30, self::CRON_HOOK );
 	}
 
 	/**
@@ -66,13 +55,18 @@ class Scanner {
 	}
 
 	/**
-	 * Schedule the recurring scan at the chosen frequency.
-	 *
-	 * @param string $frequency twicedaily|daily|weekly.
+	 * Schedule the recurring scan and weekly summary from the saved settings, or remove them when checks are not allowed.
 	 */
-	public static function reschedule( $frequency ) {
+	public static function reschedule() {
 		wp_clear_scheduled_hook( self::CRON_HOOK );
-		wp_schedule_event( time() + HOUR_IN_SECONDS, $frequency, self::CRON_HOOK );
+		if ( ! Settings::connected() ) {
+			wp_clear_scheduled_hook( self::DIGEST_HOOK );
+			return;
+		}
+		wp_schedule_event( time() + HOUR_IN_SECONDS, Settings::get( 'frequency' ), self::CRON_HOOK );
+		if ( ! wp_next_scheduled( self::DIGEST_HOOK ) ) {
+			wp_schedule_event( time() + WEEK_IN_SECONDS, 'weekly', self::DIGEST_HOOK );
+		}
 	}
 
 	/**
@@ -116,12 +110,17 @@ class Scanner {
 	}
 
 	/**
-	 * Scan every installed plugin.
+	 * Scan every installed plugin. Does nothing until an admin has allowed WordPress.org checks.
+	 *
+	 * Stops early when WordPress.org cannot be reached, and then keeps the previous results.
 	 *
 	 * @param bool $fresh Bypass the API cache.
-	 * @return array Results keyed by plugin basename.
+	 * @return array|\WP_Error Results keyed by plugin basename.
 	 */
 	public static function run( $fresh = false ) {
+		if ( ! Settings::connected() ) {
+			return new \WP_Error( 'stackpulse_not_allowed', __( 'WordPress.org checks are turned off.', 'stackpulse' ) );
+		}
 		if ( ! function_exists( 'get_plugins' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
@@ -130,6 +129,9 @@ class Scanner {
 		$ignored  = (array) Settings::get( 'ignored' );
 		$updates  = self::pending_updates();
 		$items    = array();
+		$failures = 0;
+		$reached  = false;
+		$error    = null;
 
 		foreach ( get_plugins() as $file => $plugin_data ) {
 			$slug = self::slug_for( $file, $plugin_data );
@@ -140,11 +142,22 @@ class Scanner {
 
 			$info = $slug ? Api::plugin_info( $slug, $fresh ) : array( 'status' => 'not_found' );
 			if ( is_wp_error( $info ) ) {
+				$error = $info;
+				// Our own error codes mean WordPress.org answered; anything else is a failed connection.
+				$failures = 0 === strpos( $info->get_error_code(), 'stackpulse_' ) ? 0 : $failures + 1;
+				if ( $failures >= self::MAX_FAILURES ) {
+					return $info;
+				}
 				// Keep the last good result rather than flipping to "unknown" on a network blip.
 				if ( isset( $previous['items'][ $file ] ) ) {
 					$items[ $file ] = $previous['items'][ $file ];
 				}
 				continue;
+			}
+
+			if ( $slug ) {
+				$reached  = true;
+				$failures = 0;
 			}
 
 			$update = isset( $updates[ $file ] ) ? $updates[ $file ] : '';
@@ -178,6 +191,10 @@ class Scanner {
 			}
 
 			$items[ $file ] = $item;
+		}
+
+		if ( $error && ! $reached ) {
+			return $error;
 		}
 
 		$results = array(

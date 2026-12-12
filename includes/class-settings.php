@@ -23,12 +23,33 @@ class Settings {
 	 */
 	public static function defaults() {
 		return array(
+			'connect'      => '', // '' = not asked yet, 1 = WordPress.org checks allowed, 0 = declined.
 			'frequency'    => 'daily',
 			'email_alerts' => 1,
 			'email_to'     => '',
 			'weekly'       => 0,
 			'ignored'      => array(),
 		);
+	}
+
+	/**
+	 * Whether an admin has allowed StackPulse to contact WordPress.org.
+	 *
+	 * @return bool
+	 */
+	public static function connected() {
+		return 1 === (int) self::get( 'connect' );
+	}
+
+	/**
+	 * Save the admin's answer to the WordPress.org question.
+	 *
+	 * @param bool $allow True to allow checks, false to decline.
+	 */
+	public static function connect( $allow ) {
+		$settings            = self::all();
+		$settings['connect'] = $allow ? 1 : 0;
+		self::write( self::OPTION, $settings );
 	}
 
 	/**
@@ -100,6 +121,8 @@ class Settings {
 		$input = is_array( $input ) ? $input : array();
 		$out   = self::defaults();
 
+		$out['connect'] = empty( $input['connect'] ) ? 0 : 1;
+
 		$frequency        = isset( $input['frequency'] ) ? sanitize_key( $input['frequency'] ) : 'daily';
 		$out['frequency'] = in_array( $frequency, array( 'twicedaily', 'daily', 'weekly' ), true ) ? $frequency : 'daily';
 
@@ -109,8 +132,6 @@ class Settings {
 
 		$ignored        = isset( $input['ignored'] ) ? (array) $input['ignored'] : array();
 		$out['ignored'] = array_values( array_filter( array_map( 'sanitize_key', $ignored ) ) );
-
-		Scanner::reschedule( $out['frequency'] );
 
 		return $out;
 	}

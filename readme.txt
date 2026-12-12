@@ -21,11 +21,11 @@ StackPulse checks every installed plugin against WordPress.org and tells you, in
 * **Health score (0–100)** next to every plugin name, based on its last update, the WordPress version it was tested with, its rating and whether an update is waiting.
 * **Clear labels:** Healthy, Aging, Abandoned, Closed, Unknown.
 * **Stack health summary** above the list: overall score, grade A–F and counts per status.
-* **Warning row** under every closed or abandoned plugin, with a maintained replacement and a one-click details and install link.
+* **Warning row** under every closed or abandoned plugin, with a maintained replacement when one is found, and a link to view or install it.
 
 = Before you install =
 
-* **A StackPulse score on every Add Plugins search result**, so you can spot an abandoned plugin before it reaches your site. Open the details to see what cost it points.
+* **A StackPulse score on every Add Plugins search result**, so you can spot an abandoned plugin before it reaches your site. Click Details on a result to see each check and how many points it took off the score.
 
 = Full report in Site Health =
 
@@ -49,7 +49,9 @@ StackPulse checks every installed plugin against WordPress.org and tells you, in
 
 StackPulse uses the public WordPress.org Plugins API (https://api.wordpress.org/plugins/info/1.2/) to read each installed plugin's update date, tested-up-to version, rating, tags and closure status, and to find alternatives that share a tag.
 
-It sends the slug (folder name) of each installed plugin, unless the plugin declares another update source or you ignore it in Settings. For closed and abandoned plugins it also sends the plugin name and tags, to search for alternatives. This happens during the scheduled check (daily by default), when you click "Scan now" and when you run the WP-CLI command. No personal data, site URL or settings are sent.
+It sends the slug (folder name) of each installed plugin, unless the plugin declares another update source or you ignore it in Settings. For closed and abandoned plugins it also sends the plugin name and tags, to search for alternatives. No personal data, site URL or settings are sent.
+
+Nothing is sent until an administrator clicks "Allow and check now" (or runs wp stackpulse check --allow). After that, data is sent during the scheduled check (daily by default), when you click "Scan now" and when you run the WP-CLI command. You can turn this off at any time in StackPulse → Settings.
 
 Scores on the Add Plugins screen use the search results WordPress already loads, so they make no extra requests.
 
@@ -58,8 +60,11 @@ WordPress.org privacy policy: https://wordpress.org/about/privacy/
 == Installation ==
 
 1. Install and activate the plugin (network-activate it on multisite).
-2. The first check runs in the background within a minute.
-3. Open Tools → Site Health → StackPulse (or Tools → StackPulse) for the full report and settings.
+2. Go to Tools → StackPulse. It opens the StackPulse tab in Site Health.
+3. Click "Allow and check now". StackPulse checks your plugins with WordPress.org and shows the report.
+4. Optional: open Settings in the same tab to choose how often to check, who gets the emails and which plugins to ignore.
+
+After the first check, the scores also appear on the Plugins screen.
 
 == Frequently Asked Questions ==
 
@@ -69,7 +74,7 @@ It is not listed on WordPress.org. Premium, custom and removed plugins show as U
 
 = Does it slow down my site? =
 
-No. Checks run in the background through WP-Cron and results are cached. Nothing runs on the front end.
+No. Scheduled checks run in the background through WP-Cron and results are cached. Nothing runs on the front end.
 
 = Does StackPulse delete or update plugins by itself? =
 

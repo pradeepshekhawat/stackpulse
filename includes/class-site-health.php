@@ -28,6 +28,10 @@ class Site_Health {
 	 * @return array
 	 */
 	public static function register( $tests ) {
+		// Nothing to report before the first check.
+		if ( ! Scanner::results()['checked_at'] ) {
+			return $tests;
+		}
 		$tests['direct']['stackpulse'] = array(
 			'label' => __( 'Closed or abandoned plugins', 'stackpulse' ),
 			'test'  => array( __CLASS__, 'test' ),

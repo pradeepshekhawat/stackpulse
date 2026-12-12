@@ -32,7 +32,6 @@ require_once STACKPULSE_DIR . 'includes/class-notifier.php';
 require_once STACKPULSE_DIR . 'includes/class-admin.php';
 require_once STACKPULSE_DIR . 'includes/class-site-health.php';
 
-register_activation_hook( __FILE__, array( 'StackPulse\\Scanner', 'activate' ) );
 register_deactivation_hook( __FILE__, array( 'StackPulse\\Scanner', 'deactivate' ) );
 
 add_action(
