@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Pradeep Shekhawat
+# Copyright (C) 2026 robustdecoders
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T06:17:37+01:00\n"
+"POT-Creation-Date: 2026-12-12T06:21:07+01:00\n"
 "Project-Id-Version: StackPulse – Health Score, Closure Alerts & Safer Alternatives 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/stackpulse\n"
 "X-Domain: stackpulse\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: stackpulse.php:4
-msgid "https://wordpress.org/plugins/stackpulse/"
+msgid "https://github.com/pradeepshekhawat/stackpulse"
 msgstr ""
 
 #. Description of the plugin
@@ -31,7 +31,12 @@ msgstr ""
 
 #. Author of the plugin
 #: stackpulse.php:9
-msgid "Pradeep Shekhawat"
+msgid "robustdecoders"
+msgstr ""
+
+#. Author URI of the plugin
+#: stackpulse.php:10
+msgid "https://profiles.wordpress.org/robustdecoders/"
 msgstr ""
 
 #: includes/class-admin.php:85

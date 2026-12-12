@@ -1,12 +1,13 @@
 <?php
 /**
  * Plugin Name:       StackPulse – Health Score, Closure Alerts & Safer Alternatives
- * Plugin URI:        https://wordpress.org/plugins/stackpulse/
+ * Plugin URI:        https://github.com/pradeepshekhawat/stackpulse
  * Description:       Scores the health of every installed plugin, warns you when a plugin is closed or abandoned on WordPress.org, and suggests maintained alternatives.
  * Version:           1.0.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
- * Author:            Pradeep Shekhawat
+ * Author:            robustdecoders
+ * Author URI:        https://profiles.wordpress.org/robustdecoders/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       stackpulse

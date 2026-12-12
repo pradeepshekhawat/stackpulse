@@ -1,5 +1,5 @@
 === StackPulse – Health Score, Closure Alerts & Safer Alternatives ===
-Contributors: pradeepshekhawat
+Contributors: robustdecoders, pradeepshekhawat
 Tags: plugin health, security, abandoned plugins, site health, maintenance
 Requires at least: 6.5
 Tested up to: 7.2
