@@ -10,6 +10,30 @@ A WordPress plugin that scores the health of every installed plugin, warns you w
 - **Alerts:** email when a plugin is closed or becomes abandoned, and an optional weekly summary.
 - **Multisite** support and a **WP-CLI** command: `wp stackpulse check`.
 
+## Screenshots
+
+The plugins shown are made-up examples.
+
+### Health scores on the Plugins screen
+
+![Plugins screen with a health score next to every plugin and a stack health summary above the list](.github/images/screenshot-1.png)
+
+### Warnings for closed and abandoned plugins
+
+![Warning rows under an abandoned and a closed plugin, each with a suggested replacement](.github/images/screenshot-2.png)
+
+### Scores before you install
+
+![Add Plugins search results with health scores, one opened to show what cost it points](.github/images/screenshot-4.png)
+
+### Full report in Site Health
+
+![StackPulse report with overall score, 30-day trend, key findings and a table of all plugins](.github/images/screenshot-3.png)
+
+### Settings
+
+![StackPulse settings for check frequency, emails and ignored plugins](.github/images/screenshot-5.png)
+
 ## Requirements
 
 - WordPress 6.5 or later
