@@ -1,0 +1,741 @@
+# Copyright (C) 2026 Pradeep Shekhawat
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-12T06:17:37+01:00\n"
+"Project-Id-Version: StackPulse – Health Score, Closure Alerts & Safer Alternatives 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/stackpulse\n"
+"X-Domain: stackpulse\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: stackpulse.php:3
+msgid "StackPulse – Health Score, Closure Alerts & Safer Alternatives"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: stackpulse.php:4
+msgid "https://wordpress.org/plugins/stackpulse/"
+msgstr ""
+
+#. Description of the plugin
+#: stackpulse.php:5
+msgid "Scores the health of every installed plugin, warns you when a plugin is closed or abandoned on WordPress.org, and suggests maintained alternatives."
+msgstr ""
+
+#. Author of the plugin
+#: stackpulse.php:9
+msgid "Pradeep Shekhawat"
+msgstr ""
+
+#: includes/class-admin.php:85
+#: includes/class-admin.php:86
+#: includes/class-admin.php:110
+#: includes/class-admin.php:803
+msgid "StackPulse"
+msgstr ""
+
+#: includes/class-admin.php:176
+#: includes/class-admin.php:909
+msgid "Report"
+msgstr ""
+
+#: includes/class-admin.php:250
+#: includes/class-admin.php:264
+#: includes/class-admin.php:289
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-admin.php:271
+msgid "That plugin is not in the StackPulse report."
+msgstr ""
+
+#. translators: %d: score.
+#: includes/class-admin.php:372
+#, php-format
+msgid "Health score %d out of 100"
+msgstr ""
+
+#: includes/class-admin.php:374
+msgid "No health score"
+msgstr ""
+
+#. translators: %s: number of active installs.
+#: includes/class-admin.php:415
+#, php-format
+msgid "%s+ active installs"
+msgstr ""
+
+#. translators: %s: human time difference.
+#: includes/class-admin.php:428
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#. translators: %d: number of plugins.
+#: includes/class-admin.php:440
+#, php-format
+msgid "Action needed: %d closed plugin is installed."
+msgid_plural "Action needed: %d closed plugins are installed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin.php:444
+msgid "Excellent. Your plugins are well maintained."
+msgstr ""
+
+#: includes/class-admin.php:446
+msgid "Good. A few plugins could use a look."
+msgstr ""
+
+#: includes/class-admin.php:448
+msgid "Fair. Some plugins need attention."
+msgstr ""
+
+#: includes/class-admin.php:450
+msgid "No plugins have been scored yet."
+msgstr ""
+
+#: includes/class-admin.php:452
+msgid "Poor. Replace or remove the flagged plugins soon."
+msgstr ""
+
+#: includes/class-admin.php:484
+msgid "Plugins by status"
+msgstr ""
+
+#: includes/class-admin.php:500
+msgid "The 30-day trend appears after scans on two different days."
+msgstr ""
+
+#: includes/class-admin.php:519
+msgid "No change in 30 days"
+msgstr ""
+
+#. translators: %s: signed change in points, e.g. +6.
+#: includes/class-admin.php:522
+#, php-format
+msgid "%s points in 30 days"
+msgstr ""
+
+#: includes/class-admin.php:530
+msgid "Stack health over the last 30 days"
+msgstr ""
+
+#: includes/class-admin.php:554
+#: includes/class-admin.php:558
+msgid "Health"
+msgstr ""
+
+#: includes/class-admin.php:575
+msgid "Not checked yet"
+msgstr ""
+
+#. translators: %s: e.g. "3 months ago".
+#: includes/class-admin.php:586
+#, php-format
+msgid "Updated %s"
+msgstr ""
+
+#. translators: %s: date.
+#: includes/class-admin.php:591
+#: includes/class-admin.php:1156
+#, php-format
+msgid "Snoozed until %s"
+msgstr ""
+
+#: includes/class-admin.php:617
+msgid "Closed on WordPress.org."
+msgstr ""
+
+#: includes/class-admin.php:618
+msgid "Abandoned."
+msgstr ""
+
+#: includes/class-admin.php:623
+msgid "Suggested replacement:"
+msgstr ""
+
+#: includes/class-admin.php:626
+#: includes/class-admin.php:1110
+msgid "Snooze 30 days"
+msgstr ""
+
+#. translators: 1: score, 2: letter grade.
+#: includes/class-admin.php:648
+#, php-format
+msgid "Stack health %1$s · Grade %2$s"
+msgstr ""
+
+#: includes/class-admin.php:661
+msgid "View full report"
+msgstr ""
+
+#. translators: %s: time since last check.
+#: includes/class-admin.php:665
+#: includes/class-admin.php:843
+#, php-format
+msgid "Checked %s ago"
+msgstr ""
+
+#: includes/class-admin.php:716
+msgid "No issues found."
+msgstr ""
+
+#. translators: %d: number of further reasons.
+#: includes/class-admin.php:719
+#, php-format
+msgid "+%d more"
+msgstr ""
+
+#: includes/class-admin.php:724
+msgid "Details"
+msgstr ""
+
+#. translators: %d: points taken off the health score.
+#: includes/class-admin.php:736
+#, php-format
+msgid "−%d points"
+msgstr ""
+
+#: includes/class-admin.php:738
+msgid "OK"
+msgstr ""
+
+#: includes/class-admin.php:738
+msgid "Not scored"
+msgstr ""
+
+#: includes/class-admin.php:745
+msgid "Health score by StackPulse. Starts at 100."
+msgstr ""
+
+#: includes/class-admin.php:763
+msgid "Last update"
+msgstr ""
+
+#: includes/class-admin.php:768
+#: includes/class-admin.php:1128
+msgid "Tested up to"
+msgstr ""
+
+#. translators: 1: tested-up-to WordPress version, 2: this site's WordPress version.
+#: includes/class-admin.php:772
+#, php-format
+msgid "%1$s (you run %2$s)"
+msgstr ""
+
+#: includes/class-admin.php:780
+msgid "Rating"
+msgstr ""
+
+#. translators: %s: star rating.
+#: includes/class-admin.php:784
+#, php-format
+msgid "%s out of 5"
+msgstr ""
+
+#: includes/class-admin.php:787
+msgid "Too few ratings"
+msgstr ""
+
+#: includes/class-admin.php:812
+msgid "The first check runs in the background shortly after activation."
+msgstr ""
+
+#. translators: %s: letter grade.
+#: includes/class-admin.php:823
+#: includes/class-admin.php:998
+#, php-format
+msgid "Grade %s"
+msgstr ""
+
+#: includes/class-admin.php:839
+msgid "Open full report"
+msgstr ""
+
+#: includes/class-admin.php:870
+msgid "StackPulse:"
+msgstr ""
+
+#. translators: %s: plugin names.
+#: includes/class-admin.php:872
+#, php-format
+msgid "These plugins were closed on WordPress.org and will get no security fixes: %s."
+msgstr ""
+
+#: includes/class-admin.php:874
+msgid "See the report"
+msgstr ""
+
+#: includes/class-admin.php:900
+msgid "Scan finished. The report is up to date."
+msgstr ""
+
+#: includes/class-admin.php:902
+msgid "Snooze updated."
+msgstr ""
+
+#: includes/class-admin.php:908
+msgid "StackPulse sections"
+msgstr ""
+
+#: includes/class-admin.php:910
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php:943
+msgid "Plugin health report"
+msgstr ""
+
+#. translators: %s: date and time.
+#: includes/class-admin.php:951
+#, php-format
+msgid "Generated %s"
+msgstr ""
+
+#: includes/class-admin.php:953
+msgid "Not scanned yet"
+msgstr ""
+
+#. translators: 1: WordPress version, 2: PHP version.
+#: includes/class-admin.php:959
+#, php-format
+msgid "WordPress %1$s · PHP %2$s"
+msgstr ""
+
+#: includes/class-admin.php:967
+msgid "Scan now"
+msgstr ""
+
+#: includes/class-admin.php:973
+msgid "Export CSV"
+msgstr ""
+
+#: includes/class-admin.php:975
+msgid "Print / Save as PDF"
+msgstr ""
+
+#: includes/class-admin.php:982
+msgid "No report yet. Click \"Scan now\" to check your plugins."
+msgstr ""
+
+#: includes/class-admin.php:992
+msgid "out of 100"
+msgstr ""
+
+#: includes/class-admin.php:994
+msgid "Stack health"
+msgstr ""
+
+#. translators: %d: number of plugins.
+#: includes/class-admin.php:1010
+#, php-format
+msgid "%d plugin checked"
+msgid_plural "%d plugins checked"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin.php:1026
+msgid "Key findings"
+msgstr ""
+
+#: includes/class-admin.php:1029
+msgid "Closed on WordPress.org"
+msgstr ""
+
+#: includes/class-admin.php:1033
+msgid "No update in 2+ years"
+msgstr ""
+
+#: includes/class-admin.php:1038
+msgid "Updates waiting"
+msgstr ""
+
+#: includes/class-admin.php:1040
+msgid "Update now"
+msgstr ""
+
+#. translators: %s: WordPress version.
+#: includes/class-admin.php:1049
+#, php-format
+msgid "Not tested with WordPress %s"
+msgstr ""
+
+#: includes/class-admin.php:1056
+#: includes/class-admin.php:1199
+msgid "Inactive plugins"
+msgstr ""
+
+#: includes/class-admin.php:1058
+msgid "Review"
+msgstr ""
+
+#: includes/class-admin.php:1069
+msgid "Needs attention"
+msgstr ""
+
+#. translators: %d: number of plugins.
+#: includes/class-admin.php:1075
+#, php-format
+msgid "%d snoozed"
+msgid_plural "%d snoozed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin.php:1084
+msgid "Nothing needs attention. Every plugin listed on WordPress.org is open and recently maintained."
+msgstr ""
+
+#: includes/class-admin.php:1095
+#: includes/class-admin.php:1142
+msgid "Active"
+msgstr ""
+
+#: includes/class-admin.php:1095
+#: includes/class-admin.php:1142
+msgid "Inactive"
+msgstr ""
+
+#: includes/class-admin.php:1105
+msgid "Suggested replacement"
+msgstr ""
+
+#: includes/class-admin.php:1119
+msgid "All plugins"
+msgstr ""
+
+#: includes/class-admin.php:1124
+msgid "Plugin"
+msgstr ""
+
+#: includes/class-admin.php:1125
+msgid "Score"
+msgstr ""
+
+#: includes/class-admin.php:1126
+msgid "Status"
+msgstr ""
+
+#: includes/class-admin.php:1127
+msgid "Last updated"
+msgstr ""
+
+#: includes/class-admin.php:1129
+msgid "Active installs"
+msgstr ""
+
+#. translators: %s: version number.
+#: includes/class-admin.php:1148
+#, php-format
+msgid "Update to %s available"
+msgstr ""
+
+#: includes/class-admin.php:1158
+msgid "Unsnooze"
+msgstr ""
+
+#: includes/class-admin.php:1205
+msgid "No inactive plugins. Nothing unused is left on the server."
+msgstr ""
+
+#: includes/class-admin.php:1210
+msgid "Inactive plugins still sit on the server, and attackers can reach a vulnerable file even when the plugin is off. Delete the ones you no longer use."
+msgstr ""
+
+#. translators: %s: plugin name.
+#: includes/class-admin.php:1224
+#, php-format
+msgid "Delete %s"
+msgstr ""
+
+#. translators: %d: number of plugins.
+#: includes/class-admin.php:1236
+#, php-format
+msgid "Delete all %d inactive plugins"
+msgstr ""
+
+#: includes/class-admin.php:1239
+msgid "WordPress asks you to confirm before anything is deleted."
+msgstr ""
+
+#: includes/class-admin.php:1248
+msgid "How the score works"
+msgstr ""
+
+#: includes/class-admin.php:1250
+msgid "Every plugin starts at 100."
+msgstr ""
+
+#: includes/class-admin.php:1251
+msgid "Last update: −10 after 6 months, −25 after 1 year (Aging), −50 after 2 years (Abandoned)."
+msgstr ""
+
+#: includes/class-admin.php:1252
+msgid "Tested up to: −10 if behind your WordPress version, −20 if 3 or more versions behind."
+msgstr ""
+
+#: includes/class-admin.php:1253
+msgid "Rating: −10 if under 3 stars with at least 10 ratings."
+msgstr ""
+
+#: includes/class-admin.php:1254
+msgid "Update waiting on this site: −15."
+msgstr ""
+
+#: includes/class-admin.php:1255
+msgid "Closed on WordPress.org: 0. Plugins not on WordPress.org are not scored."
+msgstr ""
+
+#: includes/class-admin.php:1256
+msgid "Stack health is the average score of all scored plugins. Grades: A 90+, B 80+, C 70+, D 60+, F below 60."
+msgstr ""
+
+#: includes/class-admin.php:1259
+msgid "Data: WordPress.org Plugins API and this site's update data. Report by StackPulse."
+msgstr ""
+
+#: includes/class-admin.php:1279
+msgid "Check frequency"
+msgstr ""
+
+#: includes/class-admin.php:1282
+msgid "Twice a day"
+msgstr ""
+
+#: includes/class-admin.php:1283
+msgid "Daily"
+msgstr ""
+
+#: includes/class-admin.php:1284
+msgid "Weekly"
+msgstr ""
+
+#: includes/class-admin.php:1289
+#: includes/class-admin.php:1292
+msgid "Emails"
+msgstr ""
+
+#: includes/class-admin.php:1295
+msgid "Email me when a plugin is closed or becomes abandoned"
+msgstr ""
+
+#: includes/class-admin.php:1300
+msgid "Send a weekly summary, even when nothing changed"
+msgstr ""
+
+#: includes/class-admin.php:1304
+msgid "Email address"
+msgstr ""
+
+#: includes/class-admin.php:1307
+msgid "Leave empty to use the site admin email."
+msgstr ""
+
+#: includes/class-admin.php:1311
+#: includes/class-admin.php:1314
+msgid "Ignore plugins"
+msgstr ""
+
+#: includes/class-admin.php:1329
+msgid "Ignored plugins are left out of the score, the report and emails. To pause warnings for a while instead, use \"Snooze 30 days\" in the report."
+msgstr ""
+
+#: includes/class-admin.php:1334
+msgid "StackPulse sends the slugs of installed plugins to api.wordpress.org, plus the name and tags of closed or abandoned ones to find alternatives. Your site URL and settings are not sent."
+msgstr ""
+
+#: includes/class-api.php:85
+msgid "Unexpected response from WordPress.org."
+msgstr ""
+
+#: includes/class-api.php:112
+msgid "WordPress.org could not be reached."
+msgstr ""
+
+#. translators: 1: score, 2: grade.
+#: includes/class-cli.php:64
+#, php-format
+msgid "Stack health: %1$s (grade %2$s)"
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/class-notifier.php:45
+#, php-format
+msgid "[%s] StackPulse: plugins need attention"
+msgstr ""
+
+#: includes/class-notifier.php:46
+msgid "StackPulse found plugins on your site that were closed or abandoned on WordPress.org:"
+msgstr ""
+
+#: includes/class-notifier.php:48
+#: includes/class-notifier.php:97
+msgid "Full report:"
+msgstr ""
+
+#. translators: 1: score, 2: letter grade.
+#: includes/class-notifier.php:71
+#, php-format
+msgid "Stack health: %1$s out of 100 (grade %2$s)"
+msgstr ""
+
+#. translators: %d: number of plugins.
+#: includes/class-notifier.php:83
+#, php-format
+msgid "Updates waiting: %d"
+msgstr ""
+
+#. translators: %d: number of plugins.
+#: includes/class-notifier.php:85
+#, php-format
+msgid "Inactive plugins: %d"
+msgstr ""
+
+#: includes/class-notifier.php:90
+msgid "Needs attention:"
+msgstr ""
+
+#: includes/class-notifier.php:93
+msgid "Nothing needs attention this week."
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/class-notifier.php:100
+#, php-format
+msgid "[%s] StackPulse weekly summary"
+msgstr ""
+
+#: includes/class-notifier.php:117
+msgid "No change in the last 7 days."
+msgstr ""
+
+#. translators: %d: points.
+#: includes/class-notifier.php:121
+#, php-format
+msgid "Up %d point in the last 7 days."
+msgid_plural "Up %d points in the last 7 days."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: points.
+#: includes/class-notifier.php:125
+#, php-format
+msgid "Down %d point in the last 7 days."
+msgid_plural "Down %d points in the last 7 days."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: alternative plugin name.
+#: includes/class-notifier.php:141
+#, php-format
+msgid "Maintained alternative: %s."
+msgstr ""
+
+#: includes/class-scorer.php:32
+msgid "It gets no more updates, including security fixes."
+msgstr ""
+
+#. translators: %s: closure reason given by WordPress.org.
+#: includes/class-scorer.php:35
+#, php-format
+msgid "Reason: %s."
+msgstr ""
+
+#: includes/class-scorer.php:49
+msgid "Not listed on WordPress.org (premium, custom or removed)."
+msgstr ""
+
+#. translators: %d: number of days.
+#: includes/class-scorer.php:73
+#, php-format
+msgid "No update for %d days (over 2 years)."
+msgstr ""
+
+#. translators: %d: number of days.
+#: includes/class-scorer.php:78
+#, php-format
+msgid "No update for %d days (over 1 year)."
+msgstr ""
+
+#. translators: %d: number of days.
+#: includes/class-scorer.php:82
+#, php-format
+msgid "Last updated %d days ago."
+msgstr ""
+
+#. translators: 1: tested-up-to version, 2: site WordPress version.
+#: includes/class-scorer.php:92
+#, php-format
+msgid "Tested up to WordPress %1$s; this site runs %2$s."
+msgstr ""
+
+#. translators: %s: star rating out of 5.
+#: includes/class-scorer.php:99
+#, php-format
+msgid "Low rating: %s out of 5."
+msgstr ""
+
+#. translators: 1: new version, 2: installed version.
+#: includes/class-scorer.php:106
+#, php-format
+msgid "Update available: version %1$s (installed %2$s)."
+msgstr ""
+
+#: includes/class-scorer.php:141
+msgid "Healthy"
+msgstr ""
+
+#: includes/class-scorer.php:142
+msgid "Aging"
+msgstr ""
+
+#: includes/class-scorer.php:143
+msgid "Abandoned"
+msgstr ""
+
+#: includes/class-scorer.php:144
+msgid "Closed"
+msgstr ""
+
+#: includes/class-scorer.php:145
+msgid "Unknown"
+msgstr ""
+
+#: includes/class-site-health.php:32
+msgid "Closed or abandoned plugins"
+msgstr ""
+
+#: includes/class-site-health.php:52
+msgid "No closed or abandoned plugins found"
+msgstr ""
+
+#: includes/class-site-health.php:55
+msgid "Security"
+msgstr ""
+
+#: includes/class-site-health.php:58
+msgid "Every installed plugin listed on WordPress.org is still open and has been updated in the last two years."
+msgstr ""
+
+#. translators: %d: number of plugins.
+#: includes/class-site-health.php:68
+#, php-format
+msgid "%d plugin is closed or abandoned"
+msgid_plural "%d plugins are closed or abandoned"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-site-health.php:69
+msgid "These plugins get no security fixes. Replace or remove them:"
+msgstr ""
+
+#: includes/class-site-health.php:70
+msgid "Open the StackPulse report"
+msgstr ""
