@@ -2,6 +2,14 @@
 
 A WordPress plugin that scores the health of every installed plugin, warns you when one is closed or abandoned on WordPress.org, and suggests maintained alternatives.
 
+[![Version on WordPress.org](https://img.shields.io/wordpress/plugin/v/stackpulse?label=version&color=2271b1)](https://wordpress.org/plugins/stackpulse/)
+[![Tested WordPress version](https://img.shields.io/wordpress/plugin/tested/stackpulse?color=2271b1)](https://wordpress.org/plugins/stackpulse/)
+[![Required PHP version](https://img.shields.io/wordpress/plugin/required-php/stackpulse?color=2271b1)](https://wordpress.org/plugins/stackpulse/)
+
+[**Download from WordPress.org**](https://wordpress.org/plugins/stackpulse/) ·
+[Support](https://wordpress.org/support/plugin/stackpulse/) ·
+[Leave a review](https://wordpress.org/support/plugin/stackpulse/reviews/)
+
 ## Features
 
 - **Plugins screen:** a 0-100 health score and a clear label (Healthy, Aging, Abandoned, Closed, Unknown) for every plugin, plus warning rows with a suggested replacement.
@@ -41,9 +49,11 @@ The plugins shown are made-up examples.
 
 ## Installation
 
-1. Copy this repository's files into `wp-content/plugins/stackpulse`.
-2. Activate **StackPulse** on the Plugins screen.
+1. In your dashboard, go to **Plugins > Add New Plugin** and search for **StackPulse**.
+2. Click **Install Now**, then **Activate**.
 3. Open **Tools > Site Health > StackPulse** and click **Allow and check now** to run the first check.
+
+To install from GitHub instead, copy this repository's files into `wp-content/plugins/stackpulse` and activate it.
 
 ## Privacy
 
@@ -51,4 +61,4 @@ StackPulse reads plugin data from the public WordPress.org Plugins API. Nothing 
 
 ## License
 
-[GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html)
+GPLv2 or later. See [LICENSE](LICENSE).
