@@ -5,6 +5,7 @@ A WordPress plugin that scores the health of every installed plugin, warns you w
 [![Version on WordPress.org](https://img.shields.io/wordpress/plugin/v/stackpulse?label=version&color=2271b1)](https://wordpress.org/plugins/stackpulse/)
 [![Tested WordPress version](https://img.shields.io/wordpress/plugin/tested/stackpulse?color=2271b1)](https://wordpress.org/plugins/stackpulse/)
 [![Required PHP version](https://img.shields.io/wordpress/plugin/required-php/stackpulse?color=2271b1)](https://wordpress.org/plugins/stackpulse/)
+[![CI](https://github.com/pradeepshekhawat/stackpulse/actions/workflows/ci.yml/badge.svg)](https://github.com/pradeepshekhawat/stackpulse/actions/workflows/ci.yml)
 
 [**Download from WordPress.org**](https://wordpress.org/plugins/stackpulse/) ·
 [Support](https://wordpress.org/support/plugin/stackpulse/) ·
