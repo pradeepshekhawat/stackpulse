@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Help using the plugin
+    url: https://wordpress.org/support/plugin/stackpulse/
+    about: Ask setup and usage questions in the WordPress.org support forum.

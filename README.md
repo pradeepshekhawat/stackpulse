@@ -60,6 +60,10 @@ To install from GitHub instead, copy this repository's files into `wp-content/pl
 
 StackPulse reads plugin data from the public WordPress.org Plugins API. Nothing is sent until an administrator clicks **Allow and check now**, and it can be turned off again in Settings. It sends plugin slugs, plus the name and tags of closed or abandoned plugins to find alternatives. It does not send your site URL or settings. See [readme.txt](readme.txt) for details.
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for every release.
+
 ## License
 
 GPLv2 or later. See [LICENSE](LICENSE).
