@@ -49,7 +49,7 @@ jobs:
         run: |
           mkdir -p build/stackpulse
           rsync -a --exclude='.git' --exclude='.github' --exclude='build' \
-            --exclude='README.md' --exclude='.gitattributes' --exclude='.gitignore' \
+            --exclude='README.md' --exclude='CHANGELOG.md' --exclude='.gitattributes' --exclude='.gitignore' \
             ./ build/stackpulse/
 
       - uses: wordpress/plugin-check-action@v1
